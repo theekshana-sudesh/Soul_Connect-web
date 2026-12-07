@@ -141,7 +141,25 @@ npm test
 
 ---
 
-## Step-by-Step Deployment Guide (Neon + Render + Vercel)
+## Step-by-Step Deployment Guide
+
+### Recommended Free All-in-One Hosting: Neon + Vercel (No Render Needed)
+
+Your repository includes a root [vercel.json](./vercel.json) and serverless wrapper ([api/index.js](./api/index.js)) so **both** the React frontend and Express API deploy together in **one free Vercel project** connected to **Neon**:
+
+1. **Database on Neon:** Link or copy your Neon pooled `DATABASE_URL`, run `npx prisma migrate deploy`, and optionally seed demo data with `npm run prisma:seed`.
+2. **Import Repo in Vercel:**
+   - Go to [vercel.com](https://vercel.com) -> **Add New Project** -> import `theekshana-sudesh/Soul_Connect-web`.
+   - Leave **Root Directory** as `./` (repository root—do **not** set it to `frontend`).
+3. **Add Environment Variables in Vercel:**
+   - `DATABASE_URL` = *(your Neon PostgreSQL connection string)*
+   - `JWT_SECRET` = *(a strong 32+ character random secret)*
+   - `ENCRYPTION_KEY` = *(a 64-character hex key, e.g. generated with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`) *
+4. **Deploy!** Frontend serves from `/` and API routes automatically run at `/api/*` on the same domain (no CORS issues or cold-sleep delays).
+
+---
+
+### Alternative Split Hosting: Neon + Render + Vercel
 
 ### Step 1: Push Project to GitHub
 ```powershell

@@ -2,7 +2,8 @@
 // Models all 15 core tables with role-based separation, privacy fields, and double-booking constraints.
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {

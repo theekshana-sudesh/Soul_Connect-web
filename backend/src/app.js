@@ -24,11 +24,18 @@ app.set('trust proxy', 1);
 // 1. Security HTTP headers
 app.use(helmet());
 
-// 2. CORS whitelist from environment variable (supports comma-separated origins)
+// 2. CORS whitelist from environment variable (supports comma-separated origins + Vercel URLs)
 const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
+
+if (process.env.VERCEL_URL) {
+  allowedOrigins.push(`https://${process.env.VERCEL_URL}`);
+}
+if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  allowedOrigins.push(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+}
 
 app.use(
   cors({
