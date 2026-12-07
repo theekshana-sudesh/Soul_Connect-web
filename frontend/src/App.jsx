@@ -16,7 +16,6 @@ import CommunityPage from './pages/CommunityPage';
 import ResourceLibraryPage from './pages/ResourceLibraryPage';
 import CounsellorDashboard from './pages/CounsellorDashboard';
 import AdminModerationPage from './pages/AdminModerationPage';
-import ComingSoonPage from './pages/ComingSoonPage';
 
 export default function App() {
   return (
