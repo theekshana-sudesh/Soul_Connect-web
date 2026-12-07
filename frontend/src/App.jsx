@@ -12,6 +12,7 @@ import StudentDashboard from './pages/StudentDashboard';
 import SelfAssessmentPage from './pages/SelfAssessmentPage';
 import ResultsTrendsPage from './pages/ResultsTrendsPage';
 import BookAppointmentPage from './pages/BookAppointmentPage';
+import CommunityPage from './pages/CommunityPage';
 import CounsellorDashboard from './pages/CounsellorDashboard';
 import AdminModerationPage from './pages/AdminModerationPage';
 import ComingSoonPage from './pages/ComingSoonPage';
@@ -73,10 +74,7 @@ export default function App() {
               path="/community"
               element={
                 <ProtectedRoute allowedRoles={['student']}>
-                  <ComingSoonPage
-                    title="Moderated Peer Support Community"
-                    phaseNote="This feature is scheduled for Phase 4 (anonymous aliases, moderated posts, support reactions, and reporting)."
-                  />
+                  <CommunityPage />
                 </ProtectedRoute>
               }
             />
