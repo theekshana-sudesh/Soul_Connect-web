@@ -18,6 +18,9 @@ const adminRoutes = require('./routes/admin.routes');
 
 const app = express();
 
+// Trust the first reverse proxy (required on Render for express-rate-limit IP detection)
+app.set('trust proxy', 1);
+
 // 1. Security HTTP headers
 app.use(helmet());
 
