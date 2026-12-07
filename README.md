@@ -28,9 +28,26 @@ SoulConnect/
 ├── frontend/             # React Vite app, Tailwind theme, Recharts dashboards
 ├── design/               # Reference Stitch HTML screens
 ├── README.md
+├── TEAM_PLAN.md          # Six-member responsibility allocation & Git collaboration workflow
+├── CONTRIBUTING.md       # Branching, commit, PR, and review rules
 ├── TESTING.md
 └── REQUIREMENTS_TRACE.md
 ```
+
+---
+
+## Six-Member Project Team (SE2204)
+
+| Member | Registration No. | Responsibility Area |
+|---|---|---|
+| **Chirath Gajanayake** | `OTH/IT/IT_IFLS_001/B004/0054` | Team Lead, Security, Auth & Consent |
+| **Sajana Ridmal** | `OTH/IT/IT_IFLS_001/B004/0006` | Mood Tracking, Self-Assessment & Encryption |
+| **Chathum Pameed** | `OTH/IT/IT_IFLS_001/B004/0045` | Counsellor Booking, Scheduling & Triage |
+| **Thuwan Anas** | `OTH/IT/IT_IFLS_001/B004/0047` | Peer Support Community & Moderation |
+| **Jude Shehan** | `OTH/IT/IT_IFLS_001/B004/0052` | Resource Library, Crisis Panel & UI/UX |
+| **Theekshana Sudeshika** | `OTH/IT/IT_IFLS_001/B004/0056` | Database, Admin Governance, QA & Deployment |
+
+See [TEAM_PLAN.md](./TEAM_PLAN.md) and [CONTRIBUTING.md](./CONTRIBUTING.md) for branch rules, PR reviews, and weekly coordination.
 
 ---
 

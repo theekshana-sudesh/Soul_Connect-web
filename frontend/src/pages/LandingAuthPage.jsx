@@ -2,7 +2,7 @@
 // Automatically redirects already-authenticated users to their role-specific home route.
 
 import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import {
   Sparkles,
   Lock,
@@ -266,8 +266,11 @@ export default function LandingAuthPage() {
         </section>
       </main>
 
-      <footer className="relative z-10 w-full max-w-6xl mx-auto px-6 py-4 text-center text-xs text-on-surface-muted">
-        SoulConnect supports student wellbeing and never diagnoses medical conditions.
+      <footer className="relative z-10 w-full max-w-6xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-on-surface-muted">
+        <span>SoulConnect supports student wellbeing and never diagnoses medical conditions.</span>
+        <Link to="/team" className="font-bold text-teal-deep hover:underline">
+          Project Team (SE2204)
+        </Link>
       </footer>
     </div>
   );

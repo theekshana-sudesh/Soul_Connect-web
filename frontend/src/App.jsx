@@ -16,6 +16,7 @@ import CommunityPage from './pages/CommunityPage';
 import ResourceLibraryPage from './pages/ResourceLibraryPage';
 import CounsellorDashboard from './pages/CounsellorDashboard';
 import AdminModerationPage from './pages/AdminModerationPage';
+import TeamPage from './pages/TeamPage';
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
         <CrisisProvider>
           <Routes>
             <Route path="/" element={<LandingAuthPage />} />
+            <Route path="/team" element={<TeamPage />} />
 
             <Route
               path="/consent"

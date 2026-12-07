@@ -88,11 +88,23 @@ export default function Sidebar() {
           </nav>
         </div>
 
-        <div className="rounded-lg bg-surface p-3.5 border border-outline-variant flex items-start gap-2.5">
-          <Lock className="w-4 h-4 text-teal-deep shrink-0 mt-0.5" />
-          <p className="text-xs text-on-surface-muted leading-relaxed">
-            Your check-ins and sensitive notes are private and encrypted.
-          </p>
+        <div className="flex flex-col gap-3">
+          <div className="rounded-lg bg-surface p-3.5 border border-outline-variant flex items-start gap-2.5">
+            <Lock className="w-4 h-4 text-teal-deep shrink-0 mt-0.5" />
+            <p className="text-xs text-on-surface-muted leading-relaxed">
+              Your check-ins and sensitive notes are private and encrypted.
+            </p>
+          </div>
+          <NavLink
+            to="/team"
+            className={({ isActive }) =>
+              `text-xs font-bold px-2 py-1 rounded-md transition-colors ${
+                isActive ? 'text-teal-deep underline' : 'text-on-surface-muted hover:text-teal-deep'
+              }`
+            }
+          >
+            Project Team (SE2204)
+          </NavLink>
         </div>
       </aside>
 
