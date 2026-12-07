@@ -4,6 +4,7 @@ import { NavLink } from 'react-router-dom';
 import {
   Home,
   ClipboardCheck,
+  TrendingUp,
   Calendar,
   Users,
   BookOpen,
@@ -19,6 +20,7 @@ function getNavItems(role) {
     return [
       { to: '/student', label: 'Home', icon: Home },
       { to: '/assessment', label: 'Self Check-in', icon: ClipboardCheck },
+      { to: '/results', label: 'Mood Trends', icon: TrendingUp },
       { to: '/appointments', label: 'Book Counsellor', icon: Calendar },
       { to: '/community', label: 'Community', icon: Users },
       { to: '/resources', label: 'Resources', icon: BookOpen },

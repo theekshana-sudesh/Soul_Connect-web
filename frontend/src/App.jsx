@@ -9,6 +9,8 @@ import LandingAuthPage from './pages/LandingAuthPage';
 import ConsentPage from './pages/ConsentPage';
 import SettingsPrivacyPage from './pages/SettingsPrivacyPage';
 import StudentDashboard from './pages/StudentDashboard';
+import SelfAssessmentPage from './pages/SelfAssessmentPage';
+import ResultsTrendsPage from './pages/ResultsTrendsPage';
 import CounsellorDashboard from './pages/CounsellorDashboard';
 import AdminModerationPage from './pages/AdminModerationPage';
 import ComingSoonPage from './pages/ComingSoonPage';
@@ -43,10 +45,16 @@ export default function App() {
               path="/assessment"
               element={
                 <ProtectedRoute allowedRoles={['student']} requireConsent>
-                  <ComingSoonPage
-                    title="Self-Assessment & Mood Tracking"
-                    phaseNote="This feature is scheduled for Phase 2 (PHQ-9 / GAD-7 check-ins, mood trends, and automatic safety escalation)."
-                  />
+                  <SelfAssessmentPage />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/results"
+              element={
+                <ProtectedRoute allowedRoles={['student']}>
+                  <ResultsTrendsPage />
                 </ProtectedRoute>
               }
             />
