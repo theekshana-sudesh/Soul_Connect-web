@@ -13,6 +13,7 @@ import SelfAssessmentPage from './pages/SelfAssessmentPage';
 import ResultsTrendsPage from './pages/ResultsTrendsPage';
 import BookAppointmentPage from './pages/BookAppointmentPage';
 import CommunityPage from './pages/CommunityPage';
+import ResourceLibraryPage from './pages/ResourceLibraryPage';
 import CounsellorDashboard from './pages/CounsellorDashboard';
 import AdminModerationPage from './pages/AdminModerationPage';
 import ComingSoonPage from './pages/ComingSoonPage';
@@ -83,10 +84,7 @@ export default function App() {
               path="/resources"
               element={
                 <ProtectedRoute allowedRoles={['student', 'counsellor', 'moderator', 'admin']}>
-                  <ComingSoonPage
-                    title="Self-Help Resource Library"
-                    phaseNote="This feature is scheduled for Phase 5 (searchable articles, breathing exercises, Sri Lankan helplines, and favourites)."
-                  />
+                  <ResourceLibraryPage />
                 </ProtectedRoute>
               }
             />

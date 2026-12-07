@@ -13,6 +13,8 @@ const moodRoutes = require('./routes/mood.routes');
 const assessmentRoutes = require('./routes/assessment.routes');
 const bookingRoutes = require('./routes/booking.routes');
 const communityRoutes = require('./routes/community.routes');
+const resourceRoutes = require('./routes/resource.routes');
+const adminRoutes = require('./routes/admin.routes');
 
 const app = express();
 
@@ -58,6 +60,8 @@ app.use('/api/consent', consentRoutes);
 app.use('/api/crisis', crisisRoutes);
 app.use('/api/moods', moodRoutes);
 app.use('/api/assessments', assessmentRoutes);
+app.use('/api/resources', resourceRoutes);
+app.use('/api/admin', adminRoutes);
 app.use('/api', bookingRoutes);
 app.use('/api', communityRoutes);
 
