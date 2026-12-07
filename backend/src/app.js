@@ -6,6 +6,9 @@ const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const healthRoutes = require('./routes/health.routes');
+const authRoutes = require('./routes/auth.routes');
+const consentRoutes = require('./routes/consent.routes');
+const crisisRoutes = require('./routes/crisis.routes');
 
 const app = express();
 
@@ -21,7 +24,7 @@ const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
 app.use(
   cors({
     origin(origin, callback) {
-      // Allow tools like curl/Postman (no Origin header) or whitelisted browser origins
+      // Allow tools like curl/Postman/Supertest (no Origin header) or whitelisted browser origins
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
@@ -31,10 +34,10 @@ app.use(
   })
 );
 
-// 3. Rate limiting to protect API endpoints from abuse
+// 3. Rate limiting to protect API endpoints from abuse (relaxed during automated Jest runs)
 const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 200,
+  windowMs: 15 * 60 * 1000,
+  max: process.env.NODE_ENV === 'test' ? 1000 : 200,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many requests, please try again shortly.' },
@@ -46,6 +49,9 @@ app.use(express.json({ limit: '100kb' }));
 
 // 5. Routes
 app.use('/api/health', healthRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/consent', consentRoutes);
+app.use('/api/crisis', crisisRoutes);
 
 // 6. 404 fallback for unknown API routes
 app.use('/api/*', (req, res) => {

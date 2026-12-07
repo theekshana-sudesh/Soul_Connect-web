@@ -1,99 +1,126 @@
-// Phase 0 Verification View:
-// Calls GET /api/health on load and displays "Backend connected" when API + PostgreSQL respond.
+// Root application router combining AuthProvider, CrisisProvider, ProtectedRoutes, and global CrisisPanel.
 
-import { useEffect, useState } from 'react';
-import { ShieldCheck, HeartHandshake, AlertCircle, RefreshCw } from 'lucide-react';
-import apiClient from './api/client';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { CrisisProvider } from './context/CrisisContext';
+import CrisisPanel from './components/crisis/CrisisPanel';
+import ProtectedRoute from './components/layout/ProtectedRoute';
+import LandingAuthPage from './pages/LandingAuthPage';
+import ConsentPage from './pages/ConsentPage';
+import SettingsPrivacyPage from './pages/SettingsPrivacyPage';
+import StudentDashboard from './pages/StudentDashboard';
+import CounsellorDashboard from './pages/CounsellorDashboard';
+import AdminModerationPage from './pages/AdminModerationPage';
+import ComingSoonPage from './pages/ComingSoonPage';
 
 export default function App() {
-  const [status, setStatus] = useState('checking'); // 'checking' | 'connected' | 'error'
-  const [healthData, setHealthData] = useState(null);
-  const [errorMsg, setErrorMsg] = useState('');
-
-  const checkBackend = async () => {
-    setStatus('checking');
-    setErrorMsg('');
-    try {
-      const response = await apiClient.get('/health');
-      setHealthData(response.data);
-      setStatus('connected');
-    } catch (err) {
-      setErrorMsg(
-        err.response?.data?.message ||
-          'Could not reach backend API. Make sure the backend server and PostgreSQL are running.'
-      );
-      setStatus('error');
-    }
-  };
-
-  useEffect(() => {
-    checkBackend();
-  }, []);
-
   return (
-    <main className="min-h-screen bg-surface flex items-center justify-center p-6">
-      <section className="w-full max-w-xl bg-surface-card rounded-lg shadow-soft border border-outline-variant p-8">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 rounded-lg bg-teal-tint flex items-center justify-center text-teal-deep">
-            <HeartHandshake className="w-6 h-6" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold text-on-surface">SoulConnect</h1>
-            <p className="text-sm text-on-surface-muted">
-              Mental Health &amp; Wellbeing Support System (Phase 0 Scaffold)
-            </p>
-          </div>
-        </div>
+    <BrowserRouter>
+      <AuthProvider>
+        <CrisisProvider>
+          <Routes>
+            <Route path="/" element={<LandingAuthPage />} />
 
-        <p className="text-on-surface mb-6 leading-relaxed">
-          A private, stigma-free wellbeing space for university students. This scaffold verifies
-          that the React frontend, Express API, and PostgreSQL database are wired together.
-        </p>
+            <Route
+              path="/consent"
+              element={
+                <ProtectedRoute allowedRoles={['student']}>
+                  <ConsentPage />
+                </ProtectedRoute>
+              }
+            />
 
-        {/* Backend connection status badge */}
-        {status === 'checking' && (
-          <div className="rounded-lg bg-lavender-tint text-lavender-deep p-4 flex items-center gap-3">
-            <RefreshCw className="w-5 h-5 animate-spin" />
-            <span className="font-semibold">Checking connection to backend API...</span>
-          </div>
-        )}
+            <Route
+              path="/student"
+              element={
+                <ProtectedRoute allowedRoles={['student']}>
+                  <StudentDashboard />
+                </ProtectedRoute>
+              }
+            />
 
-        {status === 'connected' && (
-          <div className="rounded-lg bg-teal-tint text-teal-deep p-4 border border-soft-teal/40">
-            <div className="flex items-center gap-2 font-bold text-lg">
-              <ShieldCheck className="w-6 h-6" />
-              <span>Backend connected</span>
-            </div>
-            <p className="text-sm mt-1 text-on-surface">
-              Database status: <strong>{healthData?.database}</strong> &middot; Service:{' '}
-              <strong>{healthData?.service}</strong>
-            </p>
-          </div>
-        )}
+            <Route
+              path="/assessment"
+              element={
+                <ProtectedRoute allowedRoles={['student']} requireConsent>
+                  <ComingSoonPage
+                    title="Self-Assessment & Mood Tracking"
+                    phaseNote="This feature is scheduled for Phase 2 (PHQ-9 / GAD-7 check-ins, mood trends, and automatic safety escalation)."
+                  />
+                </ProtectedRoute>
+              }
+            />
 
-        {status === 'error' && (
-          <div className="rounded-lg bg-alert-amber-tint text-on-surface p-4 border border-alert-amber">
-            <div className="flex items-center gap-2 font-bold text-lg">
-              <AlertCircle className="w-6 h-6 text-crisis-deep" />
-              <span>Backend not connected yet</span>
-            </div>
-            <p className="text-sm mt-1 text-on-surface-muted">{errorMsg}</p>
-          </div>
-        )}
+            <Route
+              path="/appointments"
+              element={
+                <ProtectedRoute allowedRoles={['student']}>
+                  <ComingSoonPage
+                    title="Book a Campus Counsellor"
+                    phaseNote="This feature is scheduled for Phase 3 (counsellor cards, free time slots, encrypted notes, and My Appointments)."
+                  />
+                </ProtectedRoute>
+              }
+            />
 
-        <div className="mt-6 flex items-center justify-between">
-          <span className="text-xs text-on-surface-muted">
-            Endpoint: <code>GET /api/health</code>
-          </span>
-          <button
-            type="button"
-            onClick={checkBackend}
-            className="px-4 py-2 rounded-md bg-soft-teal text-white font-semibold text-sm hover:bg-teal-deep transition-colors"
-          >
-            Re-check Connection
-          </button>
-        </div>
-      </section>
-    </main>
+            <Route
+              path="/community"
+              element={
+                <ProtectedRoute allowedRoles={['student']}>
+                  <ComingSoonPage
+                    title="Moderated Peer Support Community"
+                    phaseNote="This feature is scheduled for Phase 4 (anonymous aliases, moderated posts, support reactions, and reporting)."
+                  />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/resources"
+              element={
+                <ProtectedRoute allowedRoles={['student', 'counsellor', 'moderator', 'admin']}>
+                  <ComingSoonPage
+                    title="Self-Help Resource Library"
+                    phaseNote="This feature is scheduled for Phase 5 (searchable articles, breathing exercises, Sri Lankan helplines, and favourites)."
+                  />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/counsellor"
+              element={
+                <ProtectedRoute allowedRoles={['counsellor']}>
+                  <CounsellorDashboard />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute allowedRoles={['moderator', 'admin']}>
+                  <AdminModerationPage />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/settings"
+              element={
+                <ProtectedRoute allowedRoles={['student', 'counsellor', 'moderator', 'admin']}>
+                  <SettingsPrivacyPage />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+
+          {/* Persistent Crisis Support Slide-Over Panel available on every route */}
+          <CrisisPanel />
+        </CrisisProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }

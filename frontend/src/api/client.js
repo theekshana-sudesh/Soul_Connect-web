@@ -1,5 +1,5 @@
 // Central Axios HTTP client used across all frontend pages.
-// Automatically reads the backend API URL from frontend/.env.
+// Automatically attaches the stored JWT token to outgoing API requests.
 
 import axios from 'axios';
 
@@ -9,6 +9,14 @@ const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+});
+
+apiClient.interceptors.request.use((config) => {
+  const token = localStorage.getItem('soulconnect_token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
 });
 
 export default apiClient;
