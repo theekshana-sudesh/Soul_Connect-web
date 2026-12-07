@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book an Appointment — SoulConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-teal': '#4FB3A5',
+        'on-soft-teal': '#00201C',
+        'teal-deep': '#006A60',
+        'on-teal-deep': '#FFFFFF',
+        'teal-tint': '#E7F3F0',
+        'on-teal-tint': '#00201C',
+        'warm-lavender': '#8E8CD8',
+        'on-warm-lavender': '#130D58',
+        'lavender-deep': '#58569E',
+        'on-lavender-deep': '#FFFFFF',
+        'lavender-tint': '#F2EFFF',
+        'on-lavender-tint': '#130D58',
+        'surface': '#FAF8F5',
+        'on-surface': '#2D3748',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D3748',
+        'surface-subtle': '#F2F0ED',
+        'on-surface-subtle': '#2D3748',
+        'on-surface-muted': '#55615E',
+        'outline': '#879390',
+        'outline-variant': '#D9E5E1',
+        'alert-amber': '#F4B860',
+        'on-alert-amber': '#291800',
+        'alert-amber-tint': '#FFEEDC',
+        'on-alert-amber-tint': '#291800',
+        'crisis-coral': '#E57373',
+        'on-crisis-coral': '#410007',
+        'crisis-deep': '#A03E40',
+        'on-crisis-deep': '#FFFFFF',
+        'crisis-tint': '#FFEDEB',
+        'on-crisis-tint': '#410007',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-surface-card border-r border-outline-variant min-h-[1024px] p-5 justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-9 h-9 rounded-lg bg-soft-teal text-on-soft-teal flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">spa</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">SoulConnect</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1.5">
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span><span>Home</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checklist</span><span>Self Check-in</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span><span>Mood Trends</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-teal-tint text-on-teal-tint font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span><span>Book Counsellor</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span><span>Peer Community</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span><span>Resources</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-lg bg-surface p-3.5 border border-outline-variant flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-[18px] text-teal-deep shrink-0 mt-0.5" aria-hidden="true">lock</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Your check-ins are private.</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+      <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline-variant px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="lg:hidden w-8 h-8 rounded-lg bg-soft-teal text-on-soft-teal flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">spa</span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-on-surface-muted font-body text-body-sm">
+            <span class="material-symbols-outlined text-[16px] text-teal-deep" aria-hidden="true">lock</span>
+            <span class="hidden sm:inline">Your check-ins are private.</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="document.getElementById(&#39;crisis-panel&#39;).classList.remove(&#39;hidden&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-crisis-coral text-on-crisis-coral hover:bg-crisis-deep hover:text-on-crisis-deep font-label text-label-md shadow-sm transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support</span>
+            <span>Need help now?</span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-outline-variant">
+            <div class="w-9 h-9 rounded-full bg-lavender-tint text-on-lavender-tint font-headline text-label-lg flex items-center justify-center">KJ</div>
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">Kavindi J.</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-6xl mx-auto px-6 py-8 flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Confidential counselling</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Free for all enrolled students. Choose online or on-campus.</p>
+          </div>
+          <!-- Tabs -->
+          <div role="tablist" aria-label="Appointment views" class="inline-flex p-1.5 rounded-lg bg-surface-subtle gap-1 self-start">
+            <button role="tab" id="tab-book" aria-selected="true" onclick="switchBookingTab(&#39;book&#39;)" class="px-4 py-2 rounded-md bg-surface-card text-on-surface shadow-sm font-label text-label-md cursor-pointer">Book a session</button>
+            <button role="tab" id="tab-mine" aria-selected="false" onclick="switchBookingTab(&#39;mine&#39;)" class="px-4 py-2 rounded-md text-on-surface-muted font-label text-label-md cursor-pointer">My appointments</button>
+          </div>
+        </div>
+
+        <!-- Tab 1: Book a session -->
+        <div id="panel-book" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Counsellor Cards -->
+          <section class="lg:col-span-5 flex flex-col gap-4">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Choose a counsellor</h2>
+
+            <article class="bg-surface-card rounded-lg border-2 border-soft-teal p-5 shadow-sm flex flex-col gap-3">
+              <div class="flex items-start gap-4">
+                <div class="w-14 h-14 rounded-full bg-lavender-tint text-lavender-deep font-headline text-title-lg flex items-center justify-center shrink-0">NP</div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Dr. Nimali Perera</h3>
+                    <span class="material-symbols-outlined text-teal-deep text-[20px]">check_circle</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Senior Student Counsellor • Sinhala &amp; English</p>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                8 years supporting undergraduates with academic pressure, sleep, and life transitions.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-teal-tint text-on-teal-tint font-label text-label-sm">Exam stress</span>
+                <span class="px-3 py-1 rounded-full bg-lavender-tint text-on-lavender-tint font-label text-label-sm">Anxiety</span>
+              </div>
+            </article>
+
+            <article class="bg-surface-card rounded-lg border border-outline-variant p-5 shadow-sm hover:border-soft-teal transition-colors duration-state-change flex flex-col gap-3 cursor-pointer">
+              <div class="flex items-start gap-4">
+                <div class="w-14 h-14 rounded-full bg-teal-tint text-teal-deep font-headline text-title-lg flex items-center justify-center shrink-0">RS</div>
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Rohan Silva</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Wellbeing Counsellor • English &amp; Tamil</p>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Warm, practical guidance on relationships, homesickness, and balancing part-time work.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-lavender-tint text-on-lavender-tint font-label text-label-sm">Relationships</span>
+                <span class="px-3 py-1 rounded-full bg-alert-amber-tint text-on-alert-amber-tint font-label text-label-sm">Homesickness</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Right: Weekly Calendar + Note + Confirm -->
+          <section class="lg:col-span-7 bg-surface-card rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-6">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Select a day &amp; time</h2>
+              <span class="font-label text-label-md text-on-surface-muted">Week of 7 Dec 2026</span>
+            </div>
+
+            <!-- Weekly Day Strip -->
+            <div class="grid grid-cols-5 gap-2">
+              <button type="button" class="p-3 rounded-lg border border-outline-variant bg-surface text-center cursor-pointer">
+                <span class="block font-label text-label-sm text-on-surface-muted">Mon</span>
+                <span class="block font-headline text-title-md text-on-surface tabular-nums">7</span>
+              </button>
+              <button type="button" class="p-3 rounded-lg border border-outline-variant bg-surface text-center cursor-pointer">
+                <span class="block font-label text-label-sm text-on-surface-muted">Tue</span>
+                <span class="block font-headline text-title-md text-on-surface tabular-nums">8</span>
+              </button>
+              <button type="button" class="p-3 rounded-lg border border-outline-variant bg-surface text-center cursor-pointer">
+                <span class="block font-label text-label-sm text-on-surface-muted">Wed</span>
+                <span class="block font-headline text-title-md text-on-surface tabular-nums">9</span>
+              </button>
+              <button type="button" class="p-3 rounded-lg border-2 border-soft-teal bg-teal-tint/50 text-center cursor-pointer">
+                <span class="block font-label text-label-sm text-teal-deep">Thu</span>
+                <span class="block font-headline text-title-md text-on-surface tabular-nums">10</span>
+              </button>
+              <button type="button" class="p-3 rounded-lg border border-outline-variant bg-surface text-center cursor-pointer">
+                <span class="block font-label text-label-sm text-on-surface-muted">Fri</span>
+                <span class="block font-headline text-title-md text-on-surface tabular-nums">11</span>
+              </button>
+            </div>
+
+            <!-- Selectable Time-Slot Chips -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-on-surface">Available times on Thu, 10 Dec</span>
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" onclick="pickSlot(this)" class="slot-chip px-4 py-2 rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-soft-teal cursor-pointer tabular-nums">9:30 AM</button>
+                <button type="button" onclick="pickSlot(this)" class="slot-chip px-4 py-2 rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-soft-teal cursor-pointer tabular-nums">11:00 AM</button>
+                <button type="button" onclick="pickSlot(this)" class="slot-chip px-4 py-2 rounded-full bg-soft-teal text-on-soft-teal font-label text-label-md shadow-sm cursor-pointer tabular-nums">2:30 PM</button>
+                <button type="button" onclick="pickSlot(this)" class="slot-chip px-4 py-2 rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-soft-teal cursor-pointer tabular-nums">4:00 PM</button>
+              </div>
+            </div>
+
+            <!-- Optional Note Box -->
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">What would you like to talk about? (Optional)</span>
+              <textarea rows="3" placeholder="e.g. Feeling overwhelmed ahead of final semester exams and struggling to sleep..." class="w-full px-4 py-3 rounded-lg bg-surface text-on-surface border border-outline-variant focus:border-teal-deep focus:ring-2 focus:ring-soft-teal/40 focus:outline-none font-body text-body-md"></textarea>
+              <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-teal-deep">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+                Only your counsellor will see this.
+              </span>
+            </label>
+
+            <!-- Confirmation Summary -->
+            <div class="rounded-lg bg-surface-subtle p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Dr. Nimali Perera • Thu, 10 Dec at 2:30 PM</p>
+                <p class="font-body text-body-sm text-on-surface-muted">45-min confidential video or campus room session</p>
+              </div>
+              <button type="button" class="px-6 py-3 rounded-lg bg-soft-teal text-on-soft-teal hover:bg-teal-deep hover:text-on-teal-deep font-label text-label-lg shadow-sm transition-colors duration-state-change cursor-pointer shrink-0">
+                Confirm booking
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Tab 2: My appointments (hidden by default) -->
+        <div id="panel-mine" class="hidden flex-col gap-4">
+          <article class="bg-surface-card rounded-lg border border-outline-variant p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-lavender-tint text-lavender-deep font-headline text-title-md flex items-center justify-center">NP</div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-headline text-title-md text-on-surface">Dr. Nimali Perera</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-teal-tint text-on-teal-tint font-label text-label-sm">Upcoming</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Thu, 10 Dec 2026 • 2:30 PM (Online)</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="px-4 py-2 rounded-lg bg-teal-tint text-on-teal-tint font-label text-label-md cursor-pointer">Reschedule</button>
+              <button type="button" class="px-4 py-2 rounded-lg bg-surface-subtle text-on-surface-muted font-label text-label-md cursor-pointer">Cancel</button>
+            </div>
+          </article>
+
+          <article class="bg-surface-card rounded-lg border border-outline-variant p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-85">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-surface-subtle text-on-surface-muted font-headline text-title-md flex items-center justify-center">RS</div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-headline text-title-md text-on-surface">Rohan Silva</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm">Completed</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Thu, 26 Nov 2026 • 11:00 AM</p>
+              </div>
+            </div>
+            <button type="button" class="px-4 py-2 rounded-lg bg-surface-subtle text-on-surface font-label text-label-md cursor-pointer">Book follow-up</button>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-card border-t border-outline-variant px-2 py-2 flex items-center justify-around">
+    <a href="#" class="flex flex-col items-center gap-0.5 text-on-surface-muted font-label text-label-sm"><span class="material-symbols-outlined text-[22px]">home</span><span>Home</span></a>
+    <a href="#" class="flex flex-col items-center gap-0.5 text-on-surface-muted font-label text-label-sm"><span class="material-symbols-outlined text-[22px]">checklist</span><span>Check-in</span></a>
+    <a href="#" aria-current="page" class="flex flex-col items-center gap-0.5 text-teal-deep font-label text-label-sm"><span class="material-symbols-outlined text-[22px]">calendar_today</span><span>Book</span></a>
+    <a href="#" class="flex flex-col items-center gap-0.5 text-on-surface-muted font-label text-label-sm"><span class="material-symbols-outlined text-[22px]">forum</span><span>Peers</span></a>
+    <a href="#" class="flex flex-col items-center gap-0.5 text-on-surface-muted font-label text-label-sm"><span class="material-symbols-outlined text-[22px]">menu_book</span><span>Library</span></a>
+  </nav>
+
+  <!-- Crisis Panel -->
+  <div id="crisis-panel" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex justify-end">
+    <div class="bg-surface-card w-full max-w-md min-h-[1024px] p-6 sm:p-8 shadow-xl flex flex-col justify-between gap-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crisis-tint text-on-crisis-tint font-label text-label-sm">Immediate Support</span>
+          <button type="button" onclick="document.getElementById(&#39;crisis-panel&#39;).classList.add(&#39;hidden&#39;)" class="w-9 h-9 rounded-full bg-surface-subtle flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">close</span></button>
+        </div>
+        <h2 class="font-headline text-headline-md text-on-surface">You are not alone. Help is available right now.</h2>
+        <p class="font-body text-body-md text-on-surface-muted">Breathe in 4, hold 4, out 6. Sumithrayo: 011 269 2909 • CCCline: 1333 • NIMH: 1926.</p>
+      </div>
+      <button type="button" class="w-full py-3 rounded-lg bg-crisis-coral text-on-crisis-coral font-label text-label-lg cursor-pointer">Message a counsellor now</button>
+    </div>
+  </div>
+
+  <script>
+    function switchBookingTab(tab) {
+      const bTab = document.getElementById('tab-book');
+      const mTab = document.getElementById('tab-mine');
+      const bPanel = document.getElementById('panel-book');
+      const mPanel = document.getElementById('panel-mine');
+      if (tab === 'book') {
+        bTab.className = 'px-4 py-2 rounded-md bg-surface-card text-on-surface shadow-sm font-label text-label-md cursor-pointer';
+        mTab.className = 'px-4 py-2 rounded-md text-on-surface-muted font-label text-label-md cursor-pointer';
+        bPanel.classList.remove('hidden');
+        mPanel.classList.add('hidden');
+        mPanel.classList.remove('flex');
+      } else {
+        mTab.className = 'px-4 py-2 rounded-md bg-surface-card text-on-surface shadow-sm font-label text-label-md cursor-pointer';
+        bTab.className = 'px-4 py-2 rounded-md text-on-surface-muted font-label text-label-md cursor-pointer';
+        mPanel.classList.remove('hidden');
+        mPanel.classList.add('flex');
+        bPanel.classList.add('hidden');
+      }
+    }
+    function pickSlot(btn) {
+      document.querySelectorAll('.slot-chip').forEach(c => {
+        c.className = 'slot-chip px-4 py-2 rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-md hover:border-soft-teal cursor-pointer tabular-nums';
+      });
+      btn.className = 'slot-chip px-4 py-2 rounded-full bg-soft-teal text-on-soft-teal font-label text-label-md shadow-sm cursor-pointer tabular-nums';
+    }
+  </script>
+
+
+</body></html>

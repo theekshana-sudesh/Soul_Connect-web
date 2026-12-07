@@ -1,0 +1,326 @@
+// SoulConnect Database Schema (PostgreSQL + Prisma)
+// Models all 15 core tables with role-based separation, privacy fields, and double-booking constraints.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  student
+  counsellor
+  moderator
+  admin
+}
+
+enum AssessmentType {
+  PHQ9
+  GAD7
+}
+
+enum EscalationSource {
+  ASSESSMENT
+  POST
+  MANUAL_CRISIS
+}
+
+enum EscalationStatus {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+}
+
+enum AppointmentStatus {
+  REQUESTED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum PostStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  ESCALATED
+}
+
+enum CommentStatus {
+  APPROVED
+  HIDDEN
+}
+
+enum ReactionType {
+  SUPPORT
+}
+
+enum ReportStatus {
+  OPEN
+  REVIEWED
+}
+
+enum ResourceCategory {
+  ARTICLE
+  EXERCISE
+  HELPLINE
+}
+
+model User {
+  id             Int      @id @default(autoincrement())
+  name           String
+  email          String   @unique
+  passwordHash   String   @map("password_hash")
+  role           UserRole @default(student)
+  isActive       Boolean  @default(true) @map("is_active")
+  anonymousAlias String?  @map("anonymous_alias")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  counsellorProfile      CounsellorProfile?
+  consents               Consent[]
+  moodEntries            MoodEntry[]
+  assessments            Assessment[]
+  studentEscalations     Escalation[]       @relation("StudentEscalations")
+  handledEscalations     Escalation[]       @relation("HandledEscalations")
+  availabilitySlots      AvailabilitySlot[]
+  studentAppointments    Appointment[]      @relation("StudentAppointments")
+  counsellorAppointments Appointment[]      @relation("CounsellorAppointments")
+  authoredPosts          Post[]             @relation("AuthoredPosts")
+  moderatedPosts         Post[]             @relation("ModeratedPosts")
+  comments               Comment[]
+  reactions              Reaction[]
+  postReports            PostReport[]
+  savedResources         SavedResource[]
+  auditLogs              AuditLog[]
+
+  @@map("users")
+}
+
+model CounsellorProfile {
+  id             Int      @id @default(autoincrement())
+  userId         Int      @unique @map("user_id")
+  title          String
+  bio            String
+  specialties    String[]
+  languages      String[]
+  officeLocation String?  @map("office_location")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("counsellor_profiles")
+}
+
+model Consent {
+  id                             Int       @id @default(autoincrement())
+  userId                         Int       @map("user_id")
+  shareAssessmentsWithCounsellor Boolean   @default(false) @map("share_assessments_with_counsellor")
+  acceptedTermsAt                DateTime  @default(now()) @map("accepted_terms_at")
+  withdrawnAt                    DateTime? @map("withdrawn_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("consents")
+}
+
+model MoodEntry {
+  id            Int      @id @default(autoincrement())
+  userId        Int      @map("user_id")
+  moodScore     Int      @map("mood_score") // 1 (Low) to 5 (Great)
+  encryptedNote String?  @map("encrypted_note") // AES-256-GCM encrypted free-text note
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("mood_entries")
+}
+
+model Assessment {
+  id             Int            @id @default(autoincrement())
+  userId         Int            @map("user_id")
+  type           AssessmentType
+  answers        Json // Array of integer item scores (0..3)
+  totalScore     Int            @map("total_score")
+  indicativeBand String         @map("indicative_band") // Supportive, non-diagnostic label
+  item9Score     Int?           @map("item9_score") // PHQ-9 self-harm indicator for escalation rule
+  createdAt      DateTime       @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("assessments")
+}
+
+model Escalation {
+  id          Int              @id @default(autoincrement())
+  studentId   Int              @map("student_id")
+  sourceType  EscalationSource @map("source_type")
+  sourceId    Int?             @map("source_id")
+  reason      String
+  status      EscalationStatus @default(OPEN)
+  handledById Int?             @map("handled_by_id")
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+
+  student   User  @relation("StudentEscalations", fields: [studentId], references: [id], onDelete: Cascade)
+  handledBy User? @relation("HandledEscalations", fields: [handledById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@map("escalations")
+}
+
+model AvailabilitySlot {
+  id           Int      @id @default(autoincrement())
+  counsellorId Int      @map("counsellor_id")
+  startTime    DateTime @map("start_time")
+  endTime      DateTime @map("end_time")
+  isBooked     Boolean  @default(false) @map("is_booked")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  counsellor  User         @relation(fields: [counsellorId], references: [id], onDelete: Cascade)
+  appointment Appointment?
+
+  @@unique([counsellorId, startTime])
+  @@map("availability_slots")
+}
+
+model Appointment {
+  id              Int               @id @default(autoincrement())
+  studentId       Int               @map("student_id")
+  counsellorId    Int               @map("counsellor_id")
+  slotId          Int               @unique @map("slot_id") // Prevents double-booking at DB level
+  status          AppointmentStatus @default(REQUESTED)
+  encryptedReason String?           @map("encrypted_reason") // AES-256-GCM encrypted appointment reason
+  createdAt       DateTime          @default(now()) @map("created_at")
+  updatedAt       DateTime          @updatedAt @map("updated_at")
+
+  student    User             @relation("StudentAppointments", fields: [studentId], references: [id], onDelete: Cascade)
+  counsellor User             @relation("CounsellorAppointments", fields: [counsellorId], references: [id], onDelete: Cascade)
+  slot       AvailabilitySlot @relation(fields: [slotId], references: [id], onDelete: Restrict)
+
+  @@index([studentId, status])
+  @@index([counsellorId, status])
+  @@map("appointments")
+}
+
+model Post {
+  id               Int        @id @default(autoincrement())
+  authorId         Int        @map("author_id")
+  isAnonymous      Boolean    @default(true) @map("is_anonymous")
+  displayAlias     String     @map("display_alias")
+  title            String
+  body             String
+  status           PostStatus @default(PENDING)
+  moderationReason String?    @map("moderation_reason")
+  moderatedById    Int?       @map("moderated_by_id")
+  createdAt        DateTime   @default(now()) @map("created_at")
+  updatedAt        DateTime   @updatedAt @map("updated_at")
+
+  author      User         @relation("AuthoredPosts", fields: [authorId], references: [id], onDelete: Cascade)
+  moderatedBy User?        @relation("ModeratedPosts", fields: [moderatedById], references: [id], onDelete: SetNull)
+  comments    Comment[]
+  reactions   Reaction[]
+  reports     PostReport[]
+
+  @@index([status, createdAt])
+  @@map("posts")
+}
+
+model Comment {
+  id           Int           @id @default(autoincrement())
+  postId       Int           @map("post_id")
+  authorId     Int           @map("author_id")
+  isAnonymous  Boolean       @default(true) @map("is_anonymous")
+  displayAlias String        @map("display_alias")
+  body         String
+  status       CommentStatus @default(APPROVED)
+  createdAt    DateTime      @default(now()) @map("created_at")
+
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@map("comments")
+}
+
+model Reaction {
+  id        Int          @id @default(autoincrement())
+  postId    Int          @map("post_id")
+  userId    Int          @map("user_id")
+  type      ReactionType @default(SUPPORT)
+  createdAt DateTime     @default(now()) @map("created_at")
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, userId])
+  @@map("reactions")
+}
+
+model PostReport {
+  id         Int          @id @default(autoincrement())
+  postId     Int          @map("post_id")
+  reporterId Int          @map("reporter_id")
+  reason     String
+  status     ReportStatus @default(OPEN)
+  createdAt  DateTime     @default(now()) @map("created_at")
+
+  post     Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  reporter User @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, reporterId])
+  @@map("post_reports")
+}
+
+model Resource {
+  id           Int              @id @default(autoincrement())
+  title        String
+  category     ResourceCategory
+  tags         String[]
+  summary      String
+  content      String
+  externalUrl  String?          @map("external_url")
+  phoneNumber  String?          @map("phone_number")
+  helpfulCount Int              @default(0) @map("helpful_count")
+  isPublished  Boolean          @default(true) @map("is_published")
+  createdAt    DateTime         @default(now()) @map("created_at")
+  updatedAt    DateTime         @updatedAt @map("updated_at")
+
+  savedBy SavedResource[]
+
+  @@map("resources")
+}
+
+model SavedResource {
+  id            Int      @id @default(autoincrement())
+  userId        Int      @map("user_id")
+  resourceId    Int      @map("resource_id")
+  markedHelpful Boolean  @default(false) @map("marked_helpful")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resource Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, resourceId])
+  @@map("saved_resources")
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  actorId    Int?     @map("actor_id")
+  actorRole  String   @map("actor_role")
+  action     String
+  targetType String   @map("target_type")
+  targetId   Int?     @map("target_id")
+  details    String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@map("audit_logs")
+}

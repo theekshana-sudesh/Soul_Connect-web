@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Before We Begin — SoulConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-teal': '#4FB3A5',
+        'on-soft-teal': '#00201C',
+        'teal-deep': '#006A60',
+        'on-teal-deep': '#FFFFFF',
+        'teal-tint': '#E7F3F0',
+        'on-teal-tint': '#00201C',
+        'warm-lavender': '#8E8CD8',
+        'on-warm-lavender': '#130D58',
+        'lavender-deep': '#58569E',
+        'on-lavender-deep': '#FFFFFF',
+        'lavender-tint': '#F2EFFF',
+        'on-lavender-tint': '#130D58',
+        'surface': '#FAF8F5',
+        'on-surface': '#2D3748',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D3748',
+        'surface-subtle': '#F2F0ED',
+        'on-surface-subtle': '#2D3748',
+        'on-surface-muted': '#55615E',
+        'outline': '#879390',
+        'outline-variant': '#D9E5E1',
+        'alert-amber': '#F4B860',
+        'on-alert-amber': '#291800',
+        'alert-amber-tint': '#FFEEDC',
+        'on-alert-amber-tint': '#291800',
+        'crisis-coral': '#E57373',
+        'on-crisis-coral': '#410007',
+        'crisis-deep': '#A03E40',
+        'on-crisis-deep': '#FFFFFF',
+        'crisis-tint': '#FFEDEB',
+        'on-crisis-tint': '#410007',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between px-6 py-8" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Onboarding Header -->
+    <header class="w-full max-w-3xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-soft-teal text-on-soft-teal flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">spa</span>
+        </div>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">SoulConnect</span>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-tint text-on-teal-tint font-label text-label-sm">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">lock</span>
+        Your check-ins are private.
+      </span>
+    </header>
+
+    <!-- Main Consent Card -->
+    <main class="w-full max-w-3xl mx-auto my-8">
+      <div class="bg-surface-card rounded-xl border border-outline-variant p-6 sm:p-10 shadow-sm flex flex-col gap-8">
+        <div class="flex flex-col gap-2 text-center max-w-xl mx-auto">
+          <span class="inline-flex items-center gap-1.5 self-center px-3 py-1 rounded-full bg-lavender-tint text-on-lavender-tint font-label text-label-sm">
+            Step 1 of 1 • Privacy &amp; Consent
+          </span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+            Before we begin
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+            Your privacy comes first. Here is a clear summary of how your information is handled on SoulConnect.
+          </p>
+        </div>
+
+        <!-- Four Icon Sections -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="rounded-lg bg-surface p-5 border border-outline-variant flex items-start gap-4">
+            <span class="w-10 h-10 rounded-full bg-teal-tint text-teal-deep shrink-0 inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            </span>
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">What data we collect</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Your daily mood check-ins, self-assessment reflections, and appointment bookings—stored securely using your university account.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-surface p-5 border border-outline-variant flex items-start gap-4">
+            <span class="w-10 h-10 rounded-full bg-lavender-tint text-lavender-deep shrink-0 inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility_off</span>
+            </span>
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Who can see it</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Only you, unless you explicitly choose to share your mood trends with a campus counsellor.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-surface p-5 border border-outline-variant flex items-start gap-4">
+            <span class="w-10 h-10 rounded-full bg-teal-tint text-teal-deep shrink-0 inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_sweep</span>
+            </span>
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Withdraw anytime</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                You can export or permanently delete your check-in history and account data whenever you wish.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-alert-amber-tint/60 p-5 border border-alert-amber flex items-start gap-4">
+            <span class="w-10 h-10 rounded-full bg-alert-amber text-on-alert-amber shrink-0 inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">health_and_safety</span>
+            </span>
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Emergency safety note</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                In an emergency or if you indicate immediate risk of harm, a campus counsellor will be alerted to support you.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sharing Toggle (Off by default) -->
+        <div class="rounded-lg bg-surface-subtle p-5 flex items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-lavender-deep text-[22px] mt-0.5" aria-hidden="true">share</span>
+            <div>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Share my mood trends with my counsellor</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Off by default. Helps your counsellor prepare if you book a session.</p>
+            </div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input type="checkbox" class="sr-only peer" aria-label="Share my mood trends with my counsellor">
+            <div class="w-12 h-7 bg-outline/50 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-teal-deep rounded-full peer peer-checked:after:translate-x-5 after:content-[&#39;&#39;] after:absolute after:top-1 after:left-1 after:bg-surface-card after:rounded-full after:h-5 after:w-5 after:transition-transform peer-checked:bg-soft-teal"></div>
+          </label>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-lavender-tint text-on-lavender-tint border border-warm-lavender hover:bg-warm-lavender font-label transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Learn more</span>
+          </button>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-lg bg-soft-teal text-on-soft-teal hover:bg-teal-deep hover:text-on-teal-deep font-label shadow-sm transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">I agree and continue</span>
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="w-full max-w-3xl mx-auto text-center">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+        SoulConnect supports student wellbeing and never diagnoses medical conditions.
+      </p>
+    </footer>
+  </div>
+
+
+</body></html>

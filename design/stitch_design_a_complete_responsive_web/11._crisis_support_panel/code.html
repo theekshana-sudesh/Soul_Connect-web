@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crisis Support Panel — SoulConnect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-teal': '#4FB3A5',
+        'on-soft-teal': '#00201C',
+        'teal-deep': '#006A60',
+        'on-teal-deep': '#FFFFFF',
+        'teal-tint': '#E7F3F0',
+        'on-teal-tint': '#00201C',
+        'warm-lavender': '#8E8CD8',
+        'on-warm-lavender': '#130D58',
+        'lavender-deep': '#58569E',
+        'on-lavender-deep': '#FFFFFF',
+        'lavender-tint': '#F2EFFF',
+        'on-lavender-tint': '#130D58',
+        'surface': '#FAF8F5',
+        'on-surface': '#2D3748',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2D3748',
+        'surface-subtle': '#F2F0ED',
+        'on-surface-subtle': '#2D3748',
+        'on-surface-muted': '#55615E',
+        'outline': '#879390',
+        'outline-variant': '#D9E5E1',
+        'alert-amber': '#F4B860',
+        'on-alert-amber': '#291800',
+        'alert-amber-tint': '#FFEEDC',
+        'on-alert-amber-tint': '#291800',
+        'crisis-coral': '#E57373',
+        'on-crisis-coral': '#410007',
+        'crisis-deep': '#A03E40',
+        'on-crisis-deep': '#FFFFFF',
+        'crisis-tint': '#FFEDEB',
+        'on-crisis-tint': '#410007',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&amp;family=Lato:wght@400;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Background Dashboard Context (dimmed behind slide-over) -->
+    <aside aria-hidden="true" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-surface-card border-r border-outline-variant min-h-[1024px] p-5 justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-9 h-9 rounded-lg bg-soft-teal text-on-soft-teal flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">spa</span>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface">SoulConnect</span>
+        </div>
+        <nav class="flex flex-col gap-1.5">
+          <span class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-teal-tint text-on-teal-tint font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">home</span>Home</span>
+          <span class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">checklist</span>Self Check-in</span>
+          <span class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">calendar_today</span>Book Counsellor</span>
+        </nav>
+      </div>
+      <div class="rounded-lg bg-surface p-3.5 border border-outline-variant flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-[18px] text-teal-deep">lock</span>
+        <p class="font-body text-body-sm text-on-surface">Your check-ins are private.</p>
+      </div>
+    </aside>
+
+    <div aria-hidden="true" class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-outline-variant px-6 py-3.5 flex items-center justify-between">
+        <span class="font-body text-body-sm text-on-surface">Your check-ins are private.</span>
+        <div class="flex items-center gap-3">
+          <span class="px-4 py-2 rounded-lg bg-crisis-coral text-on-crisis-coral font-label text-label-md">Need help now?</span>
+          <div class="w-9 h-9 rounded-full bg-lavender-tint text-on-lavender-tint font-headline text-label-lg flex items-center justify-center">KJ</div>
+        </div>
+      </header>
+      <main class="p-8 max-w-4xl">
+        <h1 class="font-headline text-headline-lg text-on-surface">Good evening, Kavindi. How are you feeling today?</h1>
+      </main>
+    </div>
+
+    <!-- Open Crisis Support Slide-Over Panel -->
+    <div class="fixed inset-0 z-40 bg-on-surface/35 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="crisis-title">
+      <section class="bg-surface-card w-full max-w-md min-h-[1024px] p-6 sm:p-8 shadow-xl border-l border-outline-variant flex flex-col justify-between gap-6 overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-6">
+          <!-- Header -->
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-crisis-tint text-on-crisis-tint font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">support</span>
+              Immediate Support
+            </span>
+            <button type="button" aria-label="Close crisis support panel" class="w-9 h-9 rounded-full bg-surface-subtle text-on-surface hover:bg-outline-variant flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+
+          <!-- Calm Headline -->
+          <div class="flex flex-col gap-2">
+            <h2 id="crisis-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              You are not alone. Help is available right now.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Take one slow breath. Reach out to someone who can listen—confidentially and without judgement.
+            </p>
+          </div>
+
+          <!-- Grounding Tip (Breathe in 4, hold 4, out 6) -->
+          <div class="rounded-lg bg-teal-tint/60 border border-soft-teal/40 p-5 flex items-start gap-3.5">
+            <span class="w-10 h-10 rounded-full bg-soft-teal text-on-soft-teal inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">air</span>
+            </span>
+            <div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Grounding tip</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted mt-0.5">
+                Breathe in for 4 seconds, hold for 4 seconds, and breathe out slowly for 6 seconds.
+              </p>
+            </div>
+          </div>
+
+          <!-- Helpline List -->
+          <div class="flex flex-col gap-3">
+            <h3 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">24/7 Confidential Helplines</h3>
+            <div class="p-4 rounded-lg bg-surface border border-outline-variant flex items-center justify-between gap-3">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Sri Lanka Sumithrayo</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Confidential emotional support</p>
+              </div>
+              <span class="font-mono text-mono-sm text-teal-deep tabular-nums">011 269 2909</span>
+            </div>
+            <div class="p-4 rounded-lg bg-surface border border-outline-variant flex items-center justify-between gap-3">
+              <div>
+                <p class="font-label text-label-md text-on-surface">CCCline Helpline</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Toll-free, Sinhala / Tamil / English</p>
+              </div>
+              <span class="font-mono text-mono-sm text-teal-deep tabular-nums">1333</span>
+            </div>
+            <div class="p-4 rounded-lg bg-surface border border-outline-variant flex items-center justify-between gap-3">
+              <div>
+                <p class="font-label text-label-md text-on-surface">National Mental Health</p>
+                <p class="font-body text-body-sm text-on-surface-muted">NIMH 24-hour support</p>
+              </div>
+              <span class="font-mono text-mono-sm text-teal-deep tabular-nums">1926</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisis Actions (Coral reserved strictly for crisis) -->
+        <div class="flex flex-col gap-3 pt-4 border-t border-outline-variant">
+          <button type="button" class="w-full py-3.5 px-6 rounded-lg bg-crisis-coral text-on-crisis-coral hover:bg-crisis-deep hover:text-on-crisis-deep font-label text-label-lg shadow-sm transition-colors duration-state-change cursor-pointer flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+            <span>Message a counsellor now</span>
+          </button>
+          <button type="button" class="w-full py-3.5 px-6 rounded-lg bg-crisis-tint text-on-crisis-tint border border-crisis-coral hover:bg-crisis-coral font-label text-label-lg transition-colors duration-state-change cursor-pointer flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emergency_share</span>
+            <span>Alert campus support</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+
+</body></html>

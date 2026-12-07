@@ -1,0 +1,63 @@
+// Express application configuration.
+// Kept separate from server.js so integration tests (Supertest) can import app directly.
+
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const healthRoutes = require('./routes/health.routes');
+
+const app = express();
+
+// 1. Security HTTP headers
+app.use(helmet());
+
+// 2. CORS whitelist from environment variable (supports comma-separated origins)
+const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      // Allow tools like curl/Postman (no Origin header) or whitelisted browser origins
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error('Not allowed by CORS'));
+    },
+    credentials: true,
+  })
+);
+
+// 3. Rate limiting to protect API endpoints from abuse
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 200,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many requests, please try again shortly.' },
+});
+app.use('/api', apiLimiter);
+
+// 4. Parse incoming JSON bodies (size limit prevents oversized payload attacks)
+app.use(express.json({ limit: '100kb' }));
+
+// 5. Routes
+app.use('/api/health', healthRoutes);
+
+// 6. 404 fallback for unknown API routes
+app.use('/api/*', (req, res) => {
+  res.status(404).json({ error: 'API endpoint not found' });
+});
+
+// 7. Global error handler (never leaks stack traces in production)
+app.use((err, req, res, next) => {
+  const status = err.status || 500;
+  res.status(status).json({
+    error: err.message || 'Internal server error',
+  });
+});
+
+module.exports = app;
