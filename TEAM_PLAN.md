@@ -13,7 +13,7 @@
 ### Verified Baseline Status (Phases 0–6 Complete)
 - **Database (`backend/prisma/schema.prisma`):** 15 PostgreSQL tables migrated (`20261207153905_init`) and seeded with 100% fictional demo data (`backend/prisma/seed.js`).
 - **Backend API (`backend/src/`):** Express REST API with `helmet`, `cors` whitelist, `express-rate-limit`, Zod validation, `bcryptjs`, JWT authentication, `requireRole` RBAC middleware, AES-256-GCM encryption for mood notes & appointment reasons, double-booking-safe transactions, crisis-keyword auto-flagging, and `audit_logs`.
-- **Frontend (`frontend/src/`):** React 19 + Vite + React Router + Tailwind CSS + Recharts UI aligned with the 11 Stitch reference designs, featuring a responsive left sidebar / mobile bottom nav and persistent `"Need help now?"` Crisis Panel.
+- **Frontend (`frontend/src/`):** React 19 + Vite + React Router + Tailwind CSS + Recharts UI aligned with the 11 UI design prototypes in `design/`, featuring a responsive left sidebar / mobile bottom nav and persistent `"Need help now?"` Crisis Panel.
 - **Automated Verification:** `8` Jest + Supertest suites (`30` tests) passing (`npm test`) and clean production build (`vite build`).
 
 ---

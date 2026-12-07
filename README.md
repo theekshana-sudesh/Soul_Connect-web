@@ -26,7 +26,7 @@
 SoulConnect/
 ├── backend/              # Express API, Prisma schema/migrations/seed, Jest & Supertest suites
 ├── frontend/             # React Vite app, Tailwind theme, Recharts dashboards
-├── design/               # Reference Stitch HTML screens
+├── design/               # Responsive HTML UI design prototypes (01-11)
 ├── README.md
 ├── TEAM_PLAN.md          # Six-member responsibility allocation & Git collaboration workflow
 ├── CONTRIBUTING.md       # Branching, commit, PR, and review rules

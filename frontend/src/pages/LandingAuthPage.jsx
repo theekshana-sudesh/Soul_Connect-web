@@ -1,4 +1,4 @@
-// Screen 1: Landing + Login / Student Register (aligned with Stitch design).
+// Screen 1: Landing + Login / Student Register (aligned with UI design prototype).
 // Automatically redirects already-authenticated users to their role-specific home route.
 
 import { useState } from 'react';

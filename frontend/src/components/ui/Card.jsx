@@ -1,4 +1,4 @@
-// Reusable soft-shadow rounded card matching SoulConnect's calm Stitch style.
+// Reusable soft-shadow rounded card matching SoulConnect's calm UI design style.
 
 export default function Card({ children, className = '' }) {
   return (

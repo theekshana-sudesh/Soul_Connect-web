@@ -1,4 +1,4 @@
-// Screen 2: Plain-language Privacy & Consent screen (aligned with Stitch design).
+// Screen 2: Plain-language Privacy & Consent screen (aligned with UI design prototype).
 // Stored in the `consents` table and can be withdrawn anytime in Settings.
 
 import { useState } from 'react';

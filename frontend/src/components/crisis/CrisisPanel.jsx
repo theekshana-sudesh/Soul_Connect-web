@@ -1,4 +1,4 @@
-// Slide-over Crisis Support Panel (Screen 11 in Stitch designs).
+// Slide-over Crisis Support Panel (Screen 11 in UI design prototypes).
 // Provides Sri Lankan helplines, a grounding breathing tip, counsellor link, and "Alert campus support".
 
 import { useState } from 'react';
