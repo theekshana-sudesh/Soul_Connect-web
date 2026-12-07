@@ -11,6 +11,7 @@ const consentRoutes = require('./routes/consent.routes');
 const crisisRoutes = require('./routes/crisis.routes');
 const moodRoutes = require('./routes/mood.routes');
 const assessmentRoutes = require('./routes/assessment.routes');
+const bookingRoutes = require('./routes/booking.routes');
 
 const app = express();
 
@@ -56,6 +57,7 @@ app.use('/api/consent', consentRoutes);
 app.use('/api/crisis', crisisRoutes);
 app.use('/api/moods', moodRoutes);
 app.use('/api/assessments', assessmentRoutes);
+app.use('/api', bookingRoutes);
 
 // 6. 404 fallback for unknown API routes
 app.use('/api/*', (req, res) => {

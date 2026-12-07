@@ -30,17 +30,20 @@ export default function StudentDashboard() {
   const { user, hasActiveConsent } = useAuth();
   const [moodData, setMoodData] = useState(null);
   const [assessmentSummary, setAssessmentSummary] = useState(null);
+  const [nextReminder, setNextReminder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [savingMood, setSavingMood] = useState(false);
 
   const loadDashboard = async () => {
     try {
-      const [moodRes, assessRes] = await Promise.all([
+      const [moodRes, assessRes, apptRes] = await Promise.all([
         apiClient.get('/moods?days=7'),
         apiClient.get('/assessments/me'),
+        apiClient.get('/appointments/me'),
       ]);
       setMoodData(moodRes.data);
       setAssessmentSummary(assessRes.data);
+      setNextReminder(apptRes.data.nextReminder || null);
     } catch (err) {
       console.error('Dashboard load error:', err);
     } finally {
@@ -160,7 +163,21 @@ export default function StudentDashboard() {
 
           <Card className="lg:col-span-5 flex flex-col justify-between gap-4">
             <div>
-              <h2 className="font-bold text-lg text-on-surface">Recent Reflection &amp; Next Step</h2>
+              <h2 className="font-bold text-lg text-on-surface">
+                {nextReminder ? 'Upcoming Appointment Reminder' : 'Recent Reflection & Next Step'}
+              </h2>
+              {nextReminder && (
+                <div className="mt-3 rounded-lg bg-teal-tint/60 p-4 border border-soft-teal/40 flex flex-col gap-1">
+                  <div className="flex items-center justify-between text-xs font-bold text-teal-deep">
+                    <span>{nextReminder.counsellor?.name}</span>
+                    <span>{nextReminder.status}</span>
+                  </div>
+                  <p className="text-xs font-mono text-on-surface mt-0.5">
+                    {new Date(nextReminder.slot.startTime).toLocaleString()}
+                  </p>
+                </div>
+              )}
+
               {latestAssessment ? (
                 <div className="mt-3 rounded-lg bg-surface p-4 border border-outline-variant flex flex-col gap-1.5">
                   <div className="flex items-center justify-between gap-2">

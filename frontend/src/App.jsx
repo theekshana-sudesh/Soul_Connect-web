@@ -11,6 +11,7 @@ import SettingsPrivacyPage from './pages/SettingsPrivacyPage';
 import StudentDashboard from './pages/StudentDashboard';
 import SelfAssessmentPage from './pages/SelfAssessmentPage';
 import ResultsTrendsPage from './pages/ResultsTrendsPage';
+import BookAppointmentPage from './pages/BookAppointmentPage';
 import CounsellorDashboard from './pages/CounsellorDashboard';
 import AdminModerationPage from './pages/AdminModerationPage';
 import ComingSoonPage from './pages/ComingSoonPage';
@@ -63,10 +64,7 @@ export default function App() {
               path="/appointments"
               element={
                 <ProtectedRoute allowedRoles={['student']}>
-                  <ComingSoonPage
-                    title="Book a Campus Counsellor"
-                    phaseNote="This feature is scheduled for Phase 3 (counsellor cards, free time slots, encrypted notes, and My Appointments)."
-                  />
+                  <BookAppointmentPage />
                 </ProtectedRoute>
               }
             />
